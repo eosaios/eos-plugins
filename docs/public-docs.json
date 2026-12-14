@@ -15,6 +15,20 @@
     { "id": "debugging", "title": "调试与排障", "source": "docs/developer/DEBUGGING.md" },
     { "id": "publishing", "title": "上传与发布", "source": "docs/developer/PUBLISHING.md" }
   ],
+  "translations": {
+    "en": {
+      "title": "Plugin development handbook",
+      "description": "Start from your first plugin and learn module development, debugging, permissions and the publishing flow.",
+      "pages": [
+        { "id": "start", "title": "Getting started", "source": "docs/developer/README.en.md" },
+        { "id": "quickstart", "title": "Develop your first plugin", "source": "docs/developer/QUICKSTART.en.md" },
+        { "id": "manifest", "title": "Manifest and compatibility", "source": "docs/developer/MANIFEST.en.md" },
+        { "id": "modules", "title": "Module development", "source": "docs/developer/MODULES.en.md" },
+        { "id": "debugging", "title": "Debugging and troubleshooting", "source": "docs/developer/DEBUGGING.en.md" },
+        { "id": "publishing", "title": "Upload and publish", "source": "docs/developer/PUBLISHING.en.md" }
+      ]
+    }
+  },
   "downloads": [
     {
       "id": "examples",
