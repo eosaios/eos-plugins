@@ -54,12 +54,13 @@ PY
 | POST `.../{id}/{version}/withdraw` | 管理员 | 普通下架，JSON `{revision}` |
 | POST `.../{id}/{version}/revoke` | 管理员 | 安全撤销，JSON `{revision}` |
 
-以下为明确指向测试市场的命令模板；API origin 由维护者确认。账号令牌应通过既有登录流程取得、放在仅当前用户可读的 header 文件，不打印、不提交。不要把网页 localStorage 中的令牌复制到共享日志。
+以下为正常上传命令模板。账号 API origin 由维护者按目标环境提供；内部测试步骤、测试环境入口和测试账号也由维护者提供，不写入本公开文档。账号令牌应通过既有登录流程取得、放在仅当前用户可读的 header 文件，不打印、不提交。不要把网页 localStorage 中的令牌复制到共享日志。正式独立市场的网页入口见仓库 README。
 
 ```sh
-# headers.txt 内容为 Authorization: Bearer <当前测试账号令牌>
+# headers.txt 内容为 Authorization: Bearer <当前账号令牌>
 # 先由维护者安全创建这个文件，且保持文件权限仅当前用户可读。
-export EOS_PLUGIN_API_ORIGIN=https://api-test.eosaios.com
+# 将 EOS_PLUGIN_API_ORIGIN 设为维护者提供的目标环境账号 API origin。
+: "${EOS_PLUGIN_API_ORIGIN:?请向维护者索取目标环境的账号 API origin}"
 curl --fail-with-body --silent --show-error \
   --header @../plugin-artifacts/headers.txt \
   "$EOS_PLUGIN_API_ORIGIN/api/v1/plugin-market/upload-access"
