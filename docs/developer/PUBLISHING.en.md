@@ -54,12 +54,13 @@ These are the current routes, all relative to the **account API origin**, not th
 | POST `.../{id}/{version}/withdraw` | Administrator | Ordinary withdrawal, JSON `{revision}` |
 | POST `.../{id}/{version}/revoke` | Administrator | Security revocation, JSON `{revision}` |
 
-Below is a command template explicitly targeting the test market; the API origin is confirmed by the maintainers. Get the account token through the existing sign-in flow and keep it in a header file readable only by the current user; do not print or commit it, and do not copy tokens from web localStorage into shared logs.
+Below is the command template for a normal upload. The account API origin is provided by the maintainers for the target environment; internal test steps, the test-environment entry and test accounts are also provided by the maintainers and are not written into this public document. Get the account token through the existing sign-in flow and keep it in a header file readable only by the current user; do not print or commit it, and do not copy tokens from web localStorage into shared logs. The web entry for a separate production market is in the repository README.
 
 ```sh
-# headers.txt contains Authorization: Bearer <current test account token>
+# headers.txt contains Authorization: Bearer <current account token>
 # Have the maintainers create this file securely, and keep its permissions user-only.
-export EOS_PLUGIN_API_ORIGIN=https://api-test.eosaios.com
+# Set EOS_PLUGIN_API_ORIGIN to the account API origin the maintainers provide for the target environment.
+: "${EOS_PLUGIN_API_ORIGIN:?Ask the maintainers for the target environment account API origin}"
 curl --fail-with-body --silent --show-error \
   --header @../plugin-artifacts/headers.txt \
   "$EOS_PLUGIN_API_ORIGIN/api/v1/plugin-market/upload-access"
